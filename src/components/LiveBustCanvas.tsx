@@ -106,14 +106,18 @@ function CameraAndRingProjector({
 
   useEffect(() => {
     const { baseX, baseY, camY, camZ, lookY } = getFraming(variant, isMobile);
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.aspect = size.width / Math.max(1, size.height);
+    }
     camera.position.set(0, camY, camZ);
     camera.lookAt(0, lookY, 0);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld(true);
 
-    // Project real 3D head center (y ≈ 0.65) and top rim offset to screen coordinates
-    const headCenter = new THREE.Vector3(baseX, baseY + 0.65, 0);
-    const headEdge = new THREE.Vector3(baseX, baseY + 0.65 + 0.36, 0);
+    // Project real 3D head center and rim offset to screen coordinates
+    const headX = baseX + (isMobile ? 0.018 : 0);
+    const headCenter = new THREE.Vector3(headX, baseY + 0.64, 0);
+    const headEdge = new THREE.Vector3(headX, baseY + 0.64 + 0.35, 0);
 
     headCenter.project(camera);
     headEdge.project(camera);
@@ -122,7 +126,8 @@ function CameraAndRingProjector({
     const yPct = (-headCenter.y * 0.5 + 0.5) * 100;
     const edgeYPct = (-headEdge.y * 0.5 + 0.5) * 100;
     const radiusPx = Math.abs(yPct - edgeYPct) * 0.01 * size.height;
-    const diameterPx = Math.max(180, Math.min(size.width * 0.85, Math.round(radiusPx * 2)));
+    const maxW = isMobile ? size.width * 0.80 : size.width * 0.85;
+    const diameterPx = Math.max(180, Math.min(maxW, Math.round(radiusPx * 2)));
 
     onProject({ xPct, yPct, diameterPx });
   }, [camera, size.width, size.height, variant, isMobile, onProject]);

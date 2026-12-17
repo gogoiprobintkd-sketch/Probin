@@ -54,9 +54,9 @@ export function ContactFinale() {
                   05 — CONTACT
                 </p>
                 <h2 className="mt-2.5 max-w-xl font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-[#FAFAFA] sm:text-4xl">
-                  Have an idea worth one minute?{' '}
+                  Want a cinematic portfolio like this?{' '}
                   <span className="font-serif-accent fire-text-sheen font-normal">
-                    Let&apos;s make it.
+                    Let&apos;s build yours.
                   </span>
                 </h2>
 
