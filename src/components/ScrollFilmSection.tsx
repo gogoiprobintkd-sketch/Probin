@@ -32,6 +32,7 @@ export function ScrollFilmSection({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const framesRef = useRef<(HTMLImageElement | null)[]>([]);
   const currentFrameRef = useRef(0);
+  const progressRef = useRef(0);
 
   const [shouldLoad, setShouldLoad] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -127,14 +128,33 @@ export function ScrollFilmSection({
         if (!total) throw new Error('Empty manifest');
 
         framesRef.current = new Array(total).fill(null);
-        const chunkSize = 8;
+        currentFrameRef.current = Math.min(
+          total - 1,
+          Math.floor(progressRef.current * (total - 1))
+        );
 
+        // Prioritize first, last, and currently scrolled target frame immediately
+        const prioritySet = Array.from(new Set([0, total - 1, currentFrameRef.current]));
+        await Promise.all(
+          prioritySet.map((idx) =>
+            loadFrame(idx).then((img) => {
+              if (cancelled) return;
+              framesRef.current[idx] = img;
+              if (idx === currentFrameRef.current && img) {
+                drawCover(img);
+              }
+            })
+          )
+        );
+
+        const chunkSize = 16;
         for (let start = 0; start < total; start += chunkSize) {
           if (cancelled) return;
           const end = Math.min(start + chunkSize, total);
           await Promise.all(
             Array.from({ length: end - start }, (_, offset) => {
               const idx = start + offset;
+              if (framesRef.current[idx]) return Promise.resolve();
               return loadFrame(idx).then((img) => {
                 if (cancelled) return;
                 framesRef.current[idx] = img;
@@ -184,6 +204,7 @@ export function ScrollFilmSection({
         onToggle: (self) => setInView(self.isActive),
         onUpdate: (self) => {
           const p = self.progress;
+          progressRef.current = p;
           setProgress(p);
           const frames = framesRef.current;
           if (frames.length > 0) {

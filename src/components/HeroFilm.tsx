@@ -1,12 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { MutableRefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EmberWindCanvas } from './EmberWindCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const LiveBustCanvas = lazy(() => import('./LiveBustCanvas'));
 
 interface HeroFilmProps {
   velocityRef: MutableRefObject<number>;
@@ -28,7 +26,6 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
   const [firstFrameReady, setFirstFrameReady] = useState(false);
   const [loadPct, setLoadPct] = useState(0);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [mountLiveBust, setMountLiveBust] = useState(false);
   const [progress, setProgress] = useState(0);
   const [inView, setInView] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -135,9 +132,6 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
           return;
         }
 
-        // Lazy-load the live 3D bust right after initial frames are ready
-        setMountLiveBust(true);
-
         // Stream remaining frames progressively in chunks of 8
         const chunkSize = 8;
         for (let start = initialBatch; start < total; start += chunkSize) {
@@ -218,12 +212,7 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  // Live bust crossfade on final 14% of hero scroll (0.86 -> 0.98)
-  const liveBustOpacity = reducedMotion
-    ? 0
-    : Math.max(0, Math.min(1, (progress - 0.86) / 0.12));
-
-  // Sub-line and CTA buttons fade in once the tear has mostly opened (0.68 -> 0.86)
+  // Sub-line and CTA buttons fade in once the tear has mostly opened (0.65 -> 0.83)
   const ctaOpacity = reducedMotion
     ? 1
     : Math.max(0, Math.min(1, (progress - 0.65) / 0.18));
@@ -269,13 +258,6 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
           className="absolute inset-0 z-0 h-full w-full"
           aria-hidden="true"
         />
-      )}
-
-      {/* Lazy-loaded live 3D bust crossfading in seamlessly at the end of Film 1 */}
-      {!reducedMotion && mountLiveBust && (
-        <Suspense fallback={null}>
-          <LiveBustCanvas variant="hero" active={inView} opacity={liveBustOpacity} />
-        </Suspense>
       )}
 
       {/* Desktop left-side scrim */}

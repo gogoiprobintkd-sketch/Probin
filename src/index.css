@@ -110,21 +110,9 @@ body {
   mix-blend-mode: overlay;
 }
 
-/* Slow spinning fire ring behind live bust */
-@keyframes slowSpin {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-.fire-ring-spin {
-  transform: translate(-50%, -50%);
-  animation: slowSpin 26s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .fire-text-sheen,
-  .btn-fire::after,
-  .fire-ring-spin {
+  .btn-fire::after {
     animation: none !important;
   }
 }
