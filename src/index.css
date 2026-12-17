@@ -117,6 +117,7 @@ body {
 }
 
 .fire-ring-spin {
+  transform: translate(-50%, -50%);
   animation: slowSpin 26s linear infinite;
 }
 

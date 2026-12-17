@@ -115,7 +115,7 @@ function CameraAndRingProjector({
     camera.updateMatrixWorld(true);
 
     // Project real 3D head center and rim offset to screen coordinates
-    const headX = baseX + (isMobile ? 0.018 : 0);
+    const headX = baseX + (isMobile ? 0.036 : 0);
     const headCenter = new THREE.Vector3(headX, baseY + 0.64, 0);
     const headEdge = new THREE.Vector3(headX, baseY + 0.64 + 0.35, 0);
 
