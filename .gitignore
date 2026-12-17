@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+
+# Raw large assets & screen recordings (keep only optimized web assets in public/)
+*.mp4
+*.glb
+!public/models/probin-web.glb
+cinematic/
+ANTIGRAVITY_PROMPT.md
+
+# OS / Editor
+.DS_Store
+Thumbs.db
