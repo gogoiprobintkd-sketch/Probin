@@ -61,13 +61,14 @@ export function ProjectDetail() {
           {project.title}
         </h1>
 
-        {/* Full-width cover or embedded YouTube video */}
+        {/* Full-width cover image (or lazy privacy-enhanced YouTube embed if youtubeId is set) */}
         <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-[#15110F]">
           {project.youtubeId ? (
             <div className="aspect-video w-full">
               <iframe
-                src={`https://www.youtube.com/embed/${project.youtubeId}`}
+                src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}`}
                 title={project.title}
+                loading="lazy"
                 className="h-full w-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -121,7 +122,7 @@ export function ProjectDetail() {
           </div>
         </div>
 
-        {/* Watch & Sources bar */}
+        {/* Links & Sources bar */}
         <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-white/10 pt-8">
           {hasRealLink ? (
             <a
@@ -130,34 +131,30 @@ export function ProjectDetail() {
               rel="noreferrer"
               className="btn-fire inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
             >
-              Watch / Open project ↗
+              Watch on YouTube →
             </a>
           ) : (
-            <Link
-              to="/#contact"
-              className="btn-fire inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
-            >
-              Contact Probin
-            </Link>
+            <p className="text-sm text-[#9C9C9C]">
+              Want to know more?{' '}
+              <Link
+                to="/#contact"
+                className="font-medium text-[#FFC629] transition-colors hover:text-[#FF6B12]"
+              >
+                Let&apos;s talk →
+              </Link>
+            </p>
           )}
 
-          {hasRealSource ? (
+          {hasRealSource && (
             <a
               href={project.sources}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-[#FAFAFA] transition-colors hover:border-[#FF6B12] hover:text-[#FFC629]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-medium text-[#FAFAFA] transition-colors hover:border-[#FF6B12] hover:text-[#FFC629]"
             >
-              View Sources ↗
+              Sources ↗
             </a>
-          ) : project.sources ? (
-            <Link
-              to="/#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-[#FAFAFA] transition-colors hover:border-[#FF6B12] hover:text-[#FFC629]"
-            >
-              Sources: Contact Probin
-            </Link>
-          ) : null}
+          )}
         </div>
 
         {/* Prev / Next navigation */}

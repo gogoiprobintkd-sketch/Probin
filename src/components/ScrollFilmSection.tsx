@@ -86,7 +86,7 @@ export function ScrollFilmSection({
 
     if (canvasRatio > imgRatio) {
       drawH = cw / imgRatio;
-      offsetY = (ch - drawH) * 0.5;
+      offsetY = window.innerWidth < 768 ? 0 : (ch - drawH) * 0.5;
     } else {
       drawW = ch * imgRatio;
       offsetX = (cw - drawW) * 0.5;

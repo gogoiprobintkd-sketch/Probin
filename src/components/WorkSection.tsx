@@ -93,15 +93,10 @@ export function WorkSection() {
       className="border-t border-white/10 bg-[#0A0908] px-6 py-32 md:px-10 md:py-44"
     >
       <div className="mx-auto max-w-[1280px]">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFC629]">
-              03 — WORK
-            </p>
-            <h2 className="mt-4 font-display text-4xl font-bold tracking-[-0.03em] text-[#FAFAFA] sm:text-5xl">
-              Selected Work
-            </h2>
-          </div>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFC629]">
+            03 — WORK
+          </p>
 
           {/* Filter Tabs */}
           <div

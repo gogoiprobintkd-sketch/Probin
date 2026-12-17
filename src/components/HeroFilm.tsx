@@ -65,12 +65,11 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
 
     if (canvasRatio > imgRatio) {
       drawH = cw / imgRatio;
-      offsetY = (ch - drawH) * 0.5;
+      // Portrait mobile frames are already top-aligned around the face
+      offsetY = window.innerWidth < 768 ? 0 : (ch - drawH) * 0.5;
     } else {
       drawW = ch * imgRatio;
-      // On narrow mobile screens, shift slightly right so Probin stays well framed
-      const focusX = window.innerWidth < 768 ? 0.72 : 0.5;
-      offsetX = (cw - drawW) * focusX;
+      offsetX = (cw - drawW) * 0.5;
     }
 
     ctx.fillStyle = '#0A0908';
@@ -260,7 +259,7 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
       {/* Film 1 canvas (or static end-frame fallback for reduced-motion / load error) */}
       {reducedMotion || loadFailed ? (
         <img
-          src="/stills/film1-end.png"
+          src="/stills/film1-end.webp"
           alt="Probin stylized 3D portrait in fiery sunset lighting"
           className="absolute inset-0 h-full w-full object-cover object-[72%_50%] md:object-center"
         />
@@ -279,32 +278,44 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
         </Suspense>
       )}
 
-      {/* Subtle left-side scrim so HTML headline always keeps >= 4.5:1 contrast */}
+      {/* Desktop left-side scrim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-15"
+        className="pointer-events-none absolute inset-0 z-15 hidden md:block"
         style={{
           background:
             'linear-gradient(90deg, rgba(10,9,8,0.86) 0%, rgba(10,9,8,0.52) 46%, rgba(10,9,8,0.06) 72%, rgba(10,9,8,0) 100%)',
         }}
       />
 
+      {/* Mobile bottom-only scrim — keeps face/eyes in top ~55% completely clear */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-15 h-[56%] md:hidden"
+        style={{
+          background:
+            'linear-gradient(to top, rgba(10,9,8,0.98) 0%, rgba(10,9,8,0.90) 58%, rgba(10,9,8,0.45) 82%, rgba(10,9,8,0) 100%)',
+        }}
+      />
+
       {/* Hero-only subtle ember wind layer reacting to scroll velocity */}
       <EmberWindCanvas velocityRef={velocityRef} active={inView} />
 
-      {/* Real HTML text overlay — left column */}
-      <div className="relative z-30 mx-auto flex h-full max-w-[1280px] flex-col justify-end px-6 pb-16 pt-28 md:justify-center md:px-10 md:pb-0">
+      {/* Real HTML text overlay — bottom ~45% on mobile, left column on desktop */}
+      <div className="relative z-30 mx-auto flex h-full max-w-[1280px] flex-col justify-end px-6 pb-10 pt-24 md:justify-center md:px-10 md:pb-0 md:pt-28">
         <div className="max-w-[610px]">
           <p
-            className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFC629] transition-opacity duration-500"
+            className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#FFC629] transition-opacity duration-500 md:mb-5"
             style={{ opacity: reducedMotion ? 1 : Math.min(1, 0.35 + progress * 2.5) }}
           >
             Skill 365 · AI Creator &amp; Storyteller
           </p>
 
-          <h1 className="font-display text-[2.55rem] font-bold leading-[1.03] tracking-[-0.03em] text-[#FAFAFA] sm:text-5xl md:text-[4.15rem]">
+          <h1
+            aria-label="I turn AI into stories people actually finish."
+            className="font-display text-[2.1rem] font-bold leading-[1.04] tracking-[-0.03em] text-[#FAFAFA] sm:text-5xl md:text-[4.15rem]"
+          >
             {HEADLINE_WORDS.map((word, idx) => {
-              // Words reveal sequentially over progress 0.0 -> 0.45 (always visible at p=0 for first 3 words)
               const start = idx * 0.045;
               const wordAlpha = reducedMotion
                 ? 1
@@ -314,19 +325,21 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
               const shiftY = reducedMotion ? 0 : (1 - wordAlpha) * 14;
 
               return (
-                <span
-                  key={word}
-                  className="mr-[0.26em] inline-block transition-transform duration-150 will-change-transform"
-                  style={{
-                    opacity: wordAlpha,
-                    transform: `translateY(${shiftY}px)`,
-                  }}
-                >
-                  {word}
+                <span key={word} aria-hidden="true">
+                  <span
+                    className="inline-block transition-transform duration-150 will-change-transform"
+                    style={{
+                      opacity: wordAlpha,
+                      transform: `translateY(${shiftY}px)`,
+                    }}
+                  >
+                    {word}
+                  </span>{' '}
                 </span>
               );
             })}
             <span
+              aria-hidden="true"
               className="font-serif-accent fire-text-sheen inline-block pr-2 text-[1.16em] font-normal leading-none"
               style={{
                 opacity: reducedMotion ? 1 : Math.max(0.25, Math.min(1, (progress - 0.28) / 0.18 + 0.25)),
@@ -337,18 +350,18 @@ export function HeroFilm({ velocityRef }: HeroFilmProps) {
           </h1>
 
           <p
-            className="mt-6 max-w-[500px] text-base leading-relaxed text-[#FAFAFA]/80 sm:text-lg"
+            className="mt-4 max-w-[500px] text-sm leading-relaxed text-[#FAFAFA]/80 sm:text-lg md:mt-6"
             style={{
               opacity: ctaOpacity,
               transform: `translateY(${(1 - ctaOpacity) * 16}px)`,
               transition: 'transform 180ms ease-out',
             }}
           >
-            Creator of Skill 365 — Hinglish AI tutorials, data stories and history, animated in code.
+            Co-Founder of Skill 365 — Hinglish AI tutorials, data stories and history, animated in code.
           </p>
 
           <div
-            className="mt-8 flex flex-wrap items-center gap-4"
+            className="mt-5 flex flex-wrap items-center gap-3.5 md:mt-8 md:gap-4"
             style={{
               opacity: ctaOpacity,
               transform: `translateY(${(1 - ctaOpacity) * 18}px)`,

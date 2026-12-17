@@ -20,9 +20,9 @@ const SKILLS: SkillItem[] = [
     description:
       'Concept-first AI videos: I shape the idea, the script and the look, then direct AI to make it — explainers, stories and Shorts, animated in code with Claude.',
     proofs: [
-      { label: 'free-ai-job-kit', to: '/work/free-ai-job-kit' },
-      { label: 'ahom-kingdom', to: '/work/ahom-kingdom' },
-      { label: 'roopkund', to: '/work/roopkund' },
+      { label: 'Free AI Job Kit', to: '/work/free-ai-job-kit' },
+      { label: 'Ahom Kingdom', to: '/work/ahom-kingdom' },
+      { label: 'Roopkund', to: '/work/roopkund' },
     ],
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -36,9 +36,9 @@ const SKILLS: SkillItem[] = [
     description:
       'Working apps and websites built with Claude Code and Antigravity — from plan to a live link.',
     proofs: [
-      { label: 'this portfolio', to: '#hero', isAnchor: true },
-      { label: 'online-selling-guide', to: '/work/online-selling-guide' },
-      { label: 'seller-profit-app', to: '/work/seller-profit-app' },
+      { label: 'This portfolio', to: '#hero', isAnchor: true },
+      { label: 'Online Selling Guide', to: '/work/online-selling-guide' },
+      { label: 'Seller Profit App', to: '/work/seller-profit-app' },
     ],
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -52,9 +52,9 @@ const SKILLS: SkillItem[] = [
     title: 'Ebooks & Digital Products',
     description: 'Ebooks, prompt packs and templates people can download, use and buy.',
     proofs: [
-      { label: 'panchatantra', to: '/work/panchatantra' },
-      { label: 'free-ai-job-kit', to: '/work/free-ai-job-kit' },
-      { label: 'automation-recipes', to: '/work/automation-recipes' },
+      { label: 'Panchatantra', to: '/work/panchatantra' },
+      { label: 'Free AI Job Kit', to: '/work/free-ai-job-kit' },
+      { label: 'Automation Recipes', to: '/work/automation-recipes' },
     ],
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -67,8 +67,8 @@ const SKILLS: SkillItem[] = [
     title: 'No-code Automation',
     description: 'Multi-app automations in Zapier and Make that run on their own.',
     proofs: [
-      { label: 'zapier-ai-agent', to: '/work/zapier-ai-agent' },
-      { label: 'automation-recipes', to: '/work/automation-recipes' },
+      { label: 'Zapier AI Agent', to: '/work/zapier-ai-agent' },
+      { label: 'Automation Recipes', to: '/work/automation-recipes' },
     ],
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -83,9 +83,9 @@ const SKILLS: SkillItem[] = [
     title: 'Research & Hinglish Scriptwriting',
     description: 'Every fact checked against a source, then told simply in Hinglish.',
     proofs: [
-      { label: 'broken-ladder', to: '/work/broken-ladder' },
-      { label: 'freshers-first-job', to: '/work/freshers-first-job' },
-      { label: 'brands-drop-ai-ads', to: '/work/brands-drop-ai-ads' },
+      { label: 'Broken Ladder', to: '/work/broken-ladder' },
+      { label: 'Freshers First Job', to: '/work/freshers-first-job' },
+      { label: 'Brands Drop AI Ads', to: '/work/brands-drop-ai-ads' },
     ],
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -98,8 +98,8 @@ const SKILLS: SkillItem[] = [
     title: 'Thumbnails, Covers & 3D Assets',
     description: 'Bold thumbnails, brand kits and 3D models — like the 3D me on this page.',
     proofs: [
-      { label: 'skill365-intro', to: '/work/skill365-intro' },
-      { label: 'skydive-ka-sach', to: '/work/skydive-ka-sach' },
+      { label: 'Skill 365 Intro', to: '/work/skill365-intro' },
+      { label: 'Skydive ka Sach', to: '/work/skydive-ka-sach' },
     ],
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">

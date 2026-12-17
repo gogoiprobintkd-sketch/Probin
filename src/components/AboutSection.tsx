@@ -49,15 +49,16 @@ export function AboutSection() {
 
           <div className="space-y-6 text-base leading-[1.7] text-[#FAFAFA]/80 sm:text-lg lg:col-span-6">
             <p className="about-reveal">
-              I&apos;m Probin — a Hinglish AI creator and the co-founder of{' '}
-              <strong className="font-semibold text-[#FAFAFA]">Skill 365</strong>, a channel that
-              teaches free AI tools to non-tech people in short, simple lessons:{' '}
-              <span className="text-[#FAFAFA]">&ldquo;Roz 1 minute, 1 naya AI skill.&rdquo;</span>
+              I&apos;m Probin — a Hinglish AI creator and the{' '}
+              <strong className="font-semibold text-[#FAFAFA]">Co-Founder of Skill 365</strong>, an
+              educational platform where people learn about AI, practical use cases, and how to use
+              free AI tools in everyday work and learning.
             </p>
             <p className="about-reveal">
-              I write, research and produce every video myself, and build the animations in code
-              (HTML/JS motion graphics rendered to video) instead of leaning on stock templates.
-              Every fact-based video ships with its sources right in the description.
+              Across our YouTube videos, we&apos;ve crossed{' '}
+              <strong className="font-semibold text-[#FFC629]">100K+ total views</strong> teaching
+              AI simply in Hinglish — with code-driven visuals built in HTML/JS instead of stock
+              templates.
             </p>
             <p className="about-reveal text-[#9C9C9C]">
               My workflow stays concept-first: the idea, script and visual look are decided before

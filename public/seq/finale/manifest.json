@@ -1,5 +1,6 @@
 {
   "desktopCount": 96,
   "mobileCount": 48,
+  "mobileOrientation": "portrait",
   "source": "finale.mp4"
 }

@@ -10,6 +10,7 @@ dist/
 !public/models/probin-web.glb
 cinematic/
 ANTIGRAVITY_PROMPT.md
+ANTIGRAVITY_FIX_PROMPT.md
 
 # OS / Editor
 .DS_Store
