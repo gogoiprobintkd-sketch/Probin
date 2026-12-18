@@ -7,7 +7,7 @@ dist/
 # Raw large assets & screen recordings (keep only optimized web assets in public/)
 *.mp4
 *.glb
-!public/models/probin-web.glb
+!public/models/sword-about.glb
 cinematic/
 ANTIGRAVITY_PROMPT.md
 ANTIGRAVITY_FIX_PROMPT.md

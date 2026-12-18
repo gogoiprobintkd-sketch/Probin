@@ -110,6 +110,31 @@ body {
   mix-blend-mode: overlay;
 }
 
+/* Layered editorial translucency where About text overlaps artwork */
+.about-art-mask {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, rgba(0, 0, 0, 0.28) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 74%, rgba(0, 0, 0, 0.28) 100%);
+}
+
+@media (min-width: 1024px) {
+  .about-art-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 62%,
+      rgba(0, 0, 0, 0.42) 84%,
+      rgba(0, 0, 0, 0.14) 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0%,
+      #000 62%,
+      rgba(0, 0, 0, 0.42) 84%,
+      rgba(0, 0, 0, 0.14) 100%
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fire-text-sheen,
   .btn-fire::after {
