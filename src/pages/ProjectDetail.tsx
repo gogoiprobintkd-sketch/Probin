@@ -100,13 +100,13 @@ export function ProjectDetail() {
 
         {/* Calm 3-block narrative: Idea, What Probin Did, Outcome */}
         <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-[#15110F] p-7">
+          <div className="fire-border-card rounded-2xl border border-white/10 bg-[#15110F] p-7">
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFC629]">
               The Idea
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#FAFAFA]/85">{project.idea}</p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#15110F] p-7">
+          <div className="fire-border-card rounded-2xl border border-white/10 bg-[#15110F] p-7">
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFC629]">
               What Probin Did
             </h2>
@@ -114,7 +114,7 @@ export function ProjectDetail() {
               {project.whatProbinDid}
             </p>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#15110F] p-7">
+          <div className="fire-border-card rounded-2xl border border-white/10 bg-[#15110F] p-7">
             <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFC629]">
               Outcome
             </h2>
@@ -161,7 +161,7 @@ export function ProjectDetail() {
         <div className="mt-20 grid grid-cols-1 gap-5 border-t border-white/10 pt-10 sm:grid-cols-2">
           <Link
             to={`/work/${prevProject.slug}`}
-            className="group rounded-2xl border border-white/10 bg-[#15110F] p-6 transition-all hover:border-[#FF6B12]/60"
+            className="fire-border-card group rounded-2xl border border-white/10 bg-[#15110F] p-6 transition-all"
           >
             <span className="text-xs uppercase tracking-[0.16em] text-[#9C9C9C]">
               ← Previous project
@@ -173,7 +173,7 @@ export function ProjectDetail() {
 
           <Link
             to={`/work/${nextProject.slug}`}
-            className="group rounded-2xl border border-white/10 bg-[#15110F] p-6 text-right transition-all hover:border-[#FF6B12]/60"
+            className="fire-border-card group rounded-2xl border border-white/10 bg-[#15110F] p-6 text-right transition-all"
           >
             <span className="text-xs uppercase tracking-[0.16em] text-[#9C9C9C]">
               Next project →

@@ -133,7 +133,7 @@ export function WorkSection() {
               <Link
                 key={project.slug}
                 to={`/work/${project.slug}`}
-                className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-[#15110F] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#FF6B12]/65 hover:shadow-[0_18px_48px_rgba(255,107,18,0.16)]"
+                className="fire-border-card group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-[#15110F] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_48px_rgba(255,107,18,0.18)]"
               >
                 <CardMedia project={project} featured />
                 {/* Dark bottom gradient overlay */}
@@ -174,7 +174,7 @@ export function WorkSection() {
             <Link
               key={project.slug}
               to={`/work/${project.slug}`}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#15110F] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#FF6B12]/60 hover:shadow-[0_14px_40px_rgba(255,107,18,0.14)]"
+              className="fire-border-card group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#15110F] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_14px_40px_rgba(255,107,18,0.16)]"
             >
               <div className="aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#0A0908]">
                 <CardMedia project={project} />

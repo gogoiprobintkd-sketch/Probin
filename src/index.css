@@ -135,9 +135,67 @@ body {
   }
 }
 
+/* Animated flowing fire border around portfolio cards */
+@property --fire-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes fireBorderOrbit {
+  to {
+    --fire-angle: 360deg;
+  }
+}
+
+.fire-border-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.fire-border-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--fire-angle),
+    rgba(255, 255, 255, 0.08) 0deg,
+    rgba(255, 255, 255, 0.08) 195deg,
+    rgba(232, 38, 43, 0.9) 255deg,
+    #FF6B12 310deg,
+    #FFC629 346deg,
+    rgba(255, 255, 255, 0.08) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.78;
+  animation: fireBorderOrbit 6.5s linear infinite;
+  transition: opacity 0.35s ease;
+}
+
+.fire-border-card:nth-child(2n)::before {
+  animation-delay: -2.1s;
+}
+
+.fire-border-card:nth-child(3n)::before {
+  animation-delay: -4.2s;
+}
+
+.fire-border-card:hover::before {
+  opacity: 1;
+  animation-duration: 3.2s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fire-text-sheen,
-  .btn-fire::after {
+  .btn-fire::after,
+  .fire-border-card::before {
     animation: none !important;
   }
 }

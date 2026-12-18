@@ -254,7 +254,7 @@ export function SkillsSection() {
           {SKILLS.map((skill) => (
             <article
               key={skill.title}
-              className="skill-card group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0A0908] p-7 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#FF6B12]/60 hover:shadow-[0_14px_40px_rgba(255,107,18,0.12)]"
+              className="skill-card fire-border-card group flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0A0908] p-7 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_14px_40px_rgba(255,107,18,0.16)]"
             >
               <div>
                 <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#15110F] text-[#FF6B12] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-6">

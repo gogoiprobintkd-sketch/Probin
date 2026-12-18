@@ -70,7 +70,7 @@ export function ProcessSection() {
           {STEPS.map((step, i) => (
             <div
               key={step.num}
-              className="process-step relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0A0908] p-7"
+              className="process-step fire-border-card relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0A0908] p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_36px_rgba(255,107,18,0.14)]"
             >
               <div>
                 <div className="flex items-center justify-between">
